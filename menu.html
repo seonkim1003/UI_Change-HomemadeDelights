@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Menu — Homemade Delights</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="assets/logo.png" type="image/png">
+    <script src="translations.js"></script>
+</head>
+
+<body>
+    <nav>
+        <a href="index.html" class="nav-logo">
+            <img src="assets/logo.png" alt="" width="36" height="36">
+            <span data-translate="Homemade Delights">Homemade Delights</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="index.html" data-translate="Home">Home</a></li>
+            <li><a href="about.html" data-translate="About Us">About Us</a></li>
+            <li><a href="menu.html" class="active" data-translate="Menu & Donate">Menu & Donate</a></li>
+            <li><a href="gallery.html" data-translate="Gallery">Gallery</a></li>
+            <li><a href="contact.html" data-translate="Contact">Contact</a></li>
+            <li><a href="join.html" data-translate="Join Us">Join Us</a></li>
+        </ul>
+        <div class="nav-extras">
+            <div class="language-switcher">
+                <div class="lang-dropdown">
+                    <button type="button" class="lang-btn" aria-label="Select Language">
+                        <span class="current-lang">🇺🇸 EN</span>
+                        <svg class="arrow-icon" width="10" height="6" viewBox="0 0 10 6" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                    </button>
+                    <ul class="lang-menu">
+                        <li data-value="en" class="selected">🇺🇸 English</li>
+                        <li data-value="ko">🇰🇷 한국어</li>
+                    </ul>
+                </div>
+                <select id="language-select" style="display: none;">
+                    <option value="en">English</option>
+                    <option value="ko">Korean</option>
+                </select>
+            </div>
+            <button type="button" class="nav-toggle" aria-label="toggle navigation">
+                <span class="hamburger"></span>
+            </button>
+        </div>
+    </nav>
+
+    <main>
+        <section class="page-section">
+            <div class="container">
+                <div class="menu-page-intro">
+                    <span class="label-mono" data-translate="THE MENU">THE MENU</span>
+                    <h1 class="page-header-editorial" data-translate="The Menu">The Menu</h1>
+                    <p class="section-intro"
+                        data-translate="We sell handmade treats. Every dollar goes to mental health support.">
+                        We sell handmade treats. Every dollar goes to mental health support.</p>
+                </div>
+
+                <div class="menu-board">
+                    <div class="menu-board-header">
+                        <h2 data-translate="Today's Menu">Today's Menu</h2>
+                        <p class="menu-board-sub"
+                            data-translate="All proceeds go directly to mental health organizations">
+                            All proceeds go directly to mental health organizations</p>
+                    </div>
+                    <ul class="menu-list">
+                        <li class="menu-list-item">
+                            <div class="item-details">
+                                <h4 data-translate="1 Treat">1 Treat</h4>
+                                <p data-translate="One Brownie, Rice Krispy, or Cookie.">One Brownie, Rice Krispy, or
+                                    Cookie.</p>
+                            </div>
+                            <div></div>
+                            <div class="item-price" data-translate="$1">$1</div>
+                        </li>
+                        <li class="menu-list-item">
+                            <div class="item-details">
+                                <h4 data-translate="4 Treats">4 Treats</h4>
+                                <p data-translate="Your choice of four treats.">Your choice of four treats.</p>
+                            </div>
+                            <div></div>
+                            <div class="item-price" data-translate="$3">$3</div>
+                        </li>
+                        <li class="menu-list-item">
+                            <div class="item-details">
+                                <h4 data-translate="7 Treats">7 Treats</h4>
+                                <p data-translate="A handful of your favorites.">A handful of your favorites.</p>
+                            </div>
+                            <div></div>
+                            <div class="item-price" data-translate="$5">$5</div>
+                        </li>
+                        <li class="menu-list-item">
+                            <div class="item-details">
+                                <h4 data-translate="15 Treats">15 Treats</h4>
+                                <p data-translate="Perfect for sharing with a group.">Perfect for sharing with a group.
+                                </p>
+                            </div>
+                            <div></div>
+                            <div class="item-price" data-translate="$10">$10</div>
+                        </li>
+                        <li class="menu-list-item">
+                            <div class="item-details">
+                                <h4 data-translate="40 Treats">40 Treats</h4>
+                                <p data-translate="The ultimate care package for any event.">The ultimate care package
+                                    for any event.</p>
+                            </div>
+                            <div></div>
+                            <div class="item-price" data-translate="$25">$25</div>
+                        </li>
+                    </ul>
+                    <div class="payment-box fade-in">
+                        <p data-translate="Ready to Donate?">Ready to Donate?</p>
+                        <p class="payment-box-lead"
+                            data-translate="You can support us directly through PayPal or Venmo. Thank you for your generosity!">
+                            You can support us directly through PayPal or Venmo. Thank you for your generosity!</p>
+                        <div class="payment-buttons">
+                            <a href="https://paypal.me/homemadedelights77" target="_blank" rel="noopener noreferrer"
+                                class="btn btn-primary" data-translate="Donate via PayPal">Donate via PayPal</a>
+                        </div>
+                        <p class="venmo-info"><strong data-translate="Venmo:">Venmo:</strong>
+                            <span data-translate="@dragondragonmoney">@dragondragonmoney</span></p>
+                        <p class="disclaimer payment-disclaimer"><strong
+                                data-translate="Disclaimer:">Disclaimer:</strong> <span
+                                data-translate="All items are for in-person pickup only. We do not offer shipping at this time.">All items are for in-person pickup only. We do not offer shipping at this time.</span></p>
+                    </div>
+                </div>
+
+                <div class="coming-soon-section">
+                    <span class="label-mono" data-translate="COMING SOON">COMING SOON</span>
+                    <h2 data-translate="What's Next">What's Next</h2>
+                    <div class="coming-soon-grid">
+                        <div class="coming-card">
+                            <h3 data-translate="Homemade Delights Boxes">Homemade Delights Boxes</h3>
+                            <p data-translate="Curated care packages for events and gifts.">Curated care packages for events and gifts.</p>
+                            <a href="contact.html" class="btn btn-secondary" data-translate="Notify Me">Notify Me</a>
+                        </div>
+                        <div class="coming-card">
+                            <h3 data-translate="Weighted plushies">Weighted plushies</h3>
+                            <p data-translate="Comfort items to pair with our treats.">Comfort items to pair with our treats.</p>
+                            <a href="contact.html" class="btn btn-secondary" data-translate="Notify Me">Notify Me</a>
+                        </div>
+                        <div class="coming-card">
+                            <h3 data-translate="Blankets & fidget toys">Blankets & fidget toys</h3>
+                            <p data-translate="More sensory-friendly products coming soon.">More sensory-friendly products coming soon.</p>
+                            <a href="contact.html" class="btn btn-secondary" data-translate="Notify Me">Notify Me</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div>
+                <p class="footer-wordmark" data-translate="Homemade Delights">Homemade Delights</p>
+                <p class="footer-tagline" data-translate="Student-run · mission-driven · handmade">Student-run · mission-driven · handmade</p>
+                <p class="footer-copy-small" data-translate="© 2026 Homemade Delights · All rights reserved">© 2026 Homemade Delights · All rights reserved</p>
+            </div>
+            <div>
+                <p class="footer-col-title" data-translate="PAGES">PAGES</p>
+                <ul class="footer-nav">
+                    <li><a href="index.html" data-translate="Home">Home</a></li>
+                    <li><a href="about.html" data-translate="About Us">About Us</a></li>
+                    <li><a href="menu.html" data-translate="Menu & Donate">Menu & Donate</a></li>
+                    <li><a href="gallery.html" data-translate="Gallery">Gallery</a></li>
+                    <li><a href="contact.html" data-translate="Contact">Contact</a></li>
+                    <li><a href="join.html" data-translate="Join Us">Join Us</a></li>
+                </ul>
+            </div>
+            <div>
+                <p class="footer-col-title" data-translate="FIND US">FIND US</p>
+                <div class="footer-social">
+                    <a href="https://www.instagram.com/homemadedelights77/" target="_blank" rel="noopener noreferrer"
+                        data-translate="Instagram">Instagram</a>
+                    <a href="https://youtube.com/@homemadedelightsofficial?si=bMP9PlKLEv3c594k" target="_blank"
+                        rel="noopener noreferrer" data-translate="YouTube">YouTube</a>
+                    <a href="https://www.tiktok.com/@homemadedelights77?lang=en" target="_blank" rel="noopener noreferrer"
+                        data-translate="TikTok">TikTok</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span data-translate="Homemade Delights supports mental health awareness.">Homemade Delights supports mental health awareness.</span>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

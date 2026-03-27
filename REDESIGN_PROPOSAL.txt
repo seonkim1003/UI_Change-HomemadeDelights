@@ -1,0 +1,484 @@
+================================================================================
+HOMEMADE DELIGHTS — FULL REDESIGN PROPOSAL
+For implementation in Cursor
+================================================================================
+
+CONCEPT: "ZINE BAKERY"
+━━━━━━━━━━━━━━━━━━━━━
+Stop looking like a wellness startup landing page.
+Start looking like something people print out and tape to their wall.
+Aesthetic: indie zine meets corner bakery meets editorial magazine.
+Think: Kinfolk + DIY punk flyer + your friend's cottage-core Substack.
+The word is HOMEMADE. Design should scream it.
+
+================================================================================
+SECTION 1: GLOBAL STYLES (style.css — full overhaul)
+================================================================================
+
+--- COLOR PALETTE ---
+Kill the muted taupe/pastel pink palette entirely. Replace with:
+
+  --bg:           #F5F0E8   /* warm cream, like kraft paper */
+  --bg-dark:      #EDE7D9   /* slightly darker cream for alternating sections */
+  --ink:          #1C1917   /* near-black, warm undertone, not pure #000 */
+  --ink-muted:    #6B5E52   /* warm brown for secondary text */
+  --red:          #C44B2B   /* brick red / burnt orange — the energy color */
+  --green:        #2D5016   /* deep forest green — the trust color */
+  --cream-border: #D4C9B8   /* subtle border color */
+  --white:        #FDFAF5   /* warm white for cards/overlays */
+
+  Use --red for: primary CTAs, key highlights, hover states
+  Use --green for: secondary CTAs, "mission" language, positive stats
+  Use --ink for: all headings and body text
+  Use --bg for: page background (NOT white)
+
+--- TYPOGRAPHY ---
+Remove Comic Relief and Quicksand. Replace with:
+
+  @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Space+Grotesk:wght@300;400;500;600&family=Space+Mono&display=swap');
+
+  --font-display:  'DM Serif Display', serif       /* big editorial headings */
+  --font-body:     'Space Grotesk', sans-serif     /* clean, modern body */
+  --font-mono:     'Space Mono', monospace         /* labels, tags, prices */
+
+  h1, h2, h3: DM Serif Display — heavy, editorial, feels printed not generated
+  body, p, nav links: Space Grotesk — clean but has personality
+  price tags, labels, categories, timestamps: Space Mono — typewriter/receipt feel
+
+  Type scale (no more "cozy small" text):
+    h1: clamp(3rem, 8vw, 7rem) — yes, THIS BIG
+    h2: clamp(2rem, 5vw, 4rem)
+    h3: clamp(1.25rem, 3vw, 2rem)
+    body: 1.05rem / line-height 1.7
+
+--- SPACING ---
+  More whitespace. Sections need breathing room.
+  Section padding: 100px 0 (desktop), 60px 0 (mobile)
+  Container max-width: 1200px, padding 0 40px
+
+--- BORDERS & SHADOWS ---
+  NO MORE: rounded-pill buttons, soft drop shadows, gradient buttons
+
+  New rules:
+  - Buttons: solid fill OR outlined, border-radius: 0px (square) or max 4px
+  - Shadows: either NONE or hard offset shadow: 4px 4px 0px var(--ink)
+  - Cards: 1px solid var(--cream-border) border, flat background, NO shadow by default
+  - Card hover: translate(-2px, -2px) + hard shadow 6px 6px 0px var(--ink)
+  - Borders: use actual lines — border-top: 2px solid var(--ink) for section dividers
+
+--- BUTTONS ---
+  Primary (Red):
+    background: var(--red)
+    color: var(--white)
+    border: 2px solid var(--red)
+    padding: 14px 32px
+    font: Space Grotesk 600, uppercase, letter-spacing: 0.08em
+    border-radius: 2px
+    hover: background: var(--ink), border-color: var(--ink)
+    transition: all 0.15s ease — SNAPPY not slow
+
+  Secondary (Outlined):
+    background: transparent
+    color: var(--ink)
+    border: 2px solid var(--ink)
+    same padding/font
+    hover: background: var(--ink), color: var(--white)
+
+  Ghost (for dark backgrounds):
+    background: transparent
+    color: var(--white)
+    border: 2px solid var(--white)
+    hover: background: var(--white), color: var(--ink)
+
+--- NAVIGATION ---
+  Remove glassmorphism entirely.
+
+  New nav:
+  - Background: var(--bg) — no blur, no transparency
+  - Border-bottom: 2px solid var(--ink) — crisp editorial line
+  - Height: 64px
+  - Logo: text-based wordmark in DM Serif Display, size 1.5rem — NOT the PNG logo
+    (keep the PNG as a small icon but pair it with the wordmark)
+  - Nav links: Space Grotesk 500, uppercase, letter-spacing 0.1em, font-size 0.8rem
+  - Active/hover: color: var(--red), no underline animation — just color snap
+  - Mobile: hamburger stays, but menu slides from top not side
+    Menu open state: full-width dropdown with large centered links (DM Serif Display, 2rem)
+
+================================================================================
+SECTION 2: HOME PAGE (index.html — full restructure)
+================================================================================
+
+--- KILL: Standard 90vh hero with dark overlay image ---
+
+--- NEW HERO LAYOUT ---
+  Full-width, no background image. Pure typography + grid.
+
+  Structure:
+  [TOP BAR — thin, full width]
+    border-bottom: 1px solid var(--cream-border)
+    Space Mono, 0.75rem text
+    Left: "EST. [year] · MENTAL HEALTH AWARENESS"
+    Right: "HANDMADE IN [CITY/STATE]"
+
+  [HERO CONTENT — two column grid, 60/40 split]
+    Left column (60%):
+      - Small label above headline:
+        Space Mono, 0.75rem, color: var(--red), uppercase
+        "Homemade treats · Real impact"
+
+      - Main headline (DM Serif Display, HUGE):
+        Line 1: "We bake."
+        Line 2: "You donate."
+        Line 3: "Someone gets help."
+        (italic styling on line 2 — DM Serif has beautiful italics)
+        Color: var(--ink)
+        NO emoji, NO gradient
+
+      - Subheadline (Space Grotesk, 1.1rem, color: var(--ink-muted)):
+        "Homemade Delights is a student-run nonprofit selling
+         handmade treats to fund mental health resources."
+        Keep it THIS SHORT. No more paragraph-length hero copy.
+
+      - Two buttons side by side:
+        [Donate Now →]  — primary red button
+        [Our Story]     — outlined black button
+
+      - Small stat row below buttons (Space Mono):
+        "100% donated · student-run · [city/school name]"
+        Separated by · dots, color: var(--ink-muted), font-size 0.8rem
+
+    Right column (40%):
+      - Polaroid-style stacked photo collage
+      - 3 real team/product photos overlapping slightly
+      - Each photo: white border (12px), slight rotation (-2deg, 1deg, -1deg)
+      - border: 1px solid var(--cream-border)
+      - Bottom of each photo: Space Mono caption, 0.7rem
+      - NO fancy animation — just static, intentional, human
+
+  Mobile: stack left column full width, hide right column photo collage
+  (OR show it below as a scrolling horizontal strip)
+
+--- MISSION SECTION ---
+  Replace "Our Sweet Mission" with a full-bleed dark section:
+
+  Background: var(--ink)
+  Color: var(--white)
+
+  Layout: centered, max-width 700px
+
+  Large italic DM Serif Display quote:
+  "We want to build a community where asking for help
+   is as normal as sharing a cookie."
+
+  Below quote: thin horizontal rule (1px solid rgba(255,255,255,0.2))
+  Then: Space Grotesk, 1rem, muted white text:
+  "Homemade Delights was founded on the belief that small acts —
+   a treat, a conversation, a donation — can change lives."
+
+  Bottom: Row of 3 stats in Space Mono:
+  [100%]           [6]              [#988]
+  Donated          Partner Orgs     Hotline We Support
+  (each stat with label below in small Grotesk text)
+
+--- SOCIAL MEDIA SECTION ---
+  Kill the card-based social media grid.
+
+  Replace with: simple editorial grid, no shadows, no icons
+
+  Section label (Space Mono, red): "FOLLOW OUR WORK"
+  H2 (DM Serif): "See What We're Making"
+
+  3 columns, flat cards:
+  - Each card: just the platform name (large Grotesk 600, uppercase),
+    a one-line description, and a plain text link "→ Instagram" etc.
+  - Border-top: 3px solid var(--ink) on each card
+  - Hover: border-top-color: var(--red)
+  - Background: var(--white)
+  - No icons, no gradients, no platform brand colors
+
+--- REMOVE: Promo banner for mental health survey ---
+  (Feels like a popup ad. If needed, use a single-line announcement bar at top)
+
+================================================================================
+SECTION 3: ABOUT PAGE (about.html — structural rebuild)
+================================================================================
+
+--- KILL: 3D flip cards for team members ---
+--- KILL: Generic circular avatar photos ---
+
+--- NEW TEAM SECTION ---
+  Full-width horizontal layout (like a newspaper spread):
+
+  Section label (Space Mono, red): "THE PEOPLE BEHIND THE PASTRIES"
+
+  Each team member: horizontal card (not vertical), full width, bordered
+    - Left side (30%): photo — rectangular, NOT circular, slight grayscale filter
+      that saturates to full color on hover
+    - Right side (70%):
+      Name in DM Serif Display, 2rem
+      Role in Space Mono, small, color: var(--red)
+      Bio in Space Grotesk body
+      One SPECIFIC quote from them (the real story, not generic)
+    - Border-bottom: 1px solid var(--cream-border) separating members
+
+--- FOUNDER SECTION ---
+  Give Tevyn her own full-width editorial feature:
+
+  Background: var(--bg-dark)
+  Two column (50/50):
+    Left: Large photo, full bleed to edge of column
+    Right:
+      Space Mono label: "FOUNDER"
+      Name in DM Serif Display, 3rem
+      Story in Space Grotesk — but REWRITTEN:
+        Make it specific and personal. Find the exact moment, the real "why."
+        No: "She was inspired to make a difference..."
+        Yes: "Tevyn started selling cookies from her kitchen in [year]
+               after [specific personal story]."
+
+      One standout pull-quote in large italic DM Serif
+
+--- PHOTO CAROUSEL ---
+  Keep the carousel but restyle:
+  - No gradient overlay on images
+  - Simple previous/next with arrow characters: ← →
+  - Dot indicators: replace circles with lines (━━━ ─── ─── style)
+  - Caption below each photo in Space Mono, small
+
+--- IMPACT SECTION ---
+  Kill the icon-based list.
+
+  Replace with: numbered editorial list
+  Background: var(--ink), white text
+
+  Title (DM Serif Display italic, white): "How We Make a Difference"
+
+  Each item: large number (DM Serif Display, 4rem, color: var(--red))
+  + short bold description (Grotesk 600, white)
+  + one-line detail (Grotesk regular, muted white)
+
+  Partner organizations: horizontal logo-text row at bottom
+  Each org: just the name in Space Mono, uppercase, separated by /
+
+================================================================================
+SECTION 4: MENU PAGE (menu.html — concept rebrand)
+================================================================================
+
+--- RENAME: "Donation Incentives" → "The Menu" ---
+  (It's literally called Homemade Delights. It should feel like a menu board.)
+
+--- NEW LAYOUT: Chalkboard / Recipe Card hybrid ---
+
+  Background: var(--ink)
+  Text: var(--white)
+
+  Header:
+    DM Serif Display, italic, white: "Today's Menu"
+    Space Mono below: "All proceeds go directly to mental health organizations"
+
+  Donation tiers as actual menu items:
+  Each tier: full-width horizontal row with thick border-bottom
+    Left: Item name in DM Serif Display, 1.5rem (e.g., "One Treat")
+    Center: Short description in Grotesk (e.g., "A single handmade pastry")
+    Right: Price in Space Mono, large, color: var(--red) — "$1.00"
+    Row hover: background shifts to slightly lighter dark
+
+  Donation buttons: plain white outlined buttons → turns solid white on hover
+
+  Payment info box:
+    Separate box, border: 1px solid rgba(255,255,255,0.3)
+    Space Mono: "PayPal · Venmo @dragondragonmoney"
+    Keep it minimal, monospace, like a receipt
+
+  Coming Soon section:
+    Separate from the dark menu background
+    Back to var(--bg)
+    Section label (Space Mono, red): "COMING SOON"
+    H2 (DM Serif): "What's Next"
+    Product teasers as 3-column cards: flat, bordered, no images needed
+    Each card: product name (Grotesk 600), one-line description (Grotesk regular)
+    "Notify Me" button: outlined
+
+================================================================================
+SECTION 5: GALLERY PAGE (gallery.html)
+================================================================================
+
+--- KEEP: Upload functionality, lightbox modal ---
+--- KILL: Generic card grid with soft shadows ---
+
+--- NEW GALLERY LAYOUT ---
+
+  Header:
+    Space Mono label: "COMMUNITY GALLERY"
+    DM Serif h1: "Made With People Like You"
+    Body: short, honest line about why photos matter to the mission
+
+  Photo grid: CSS masonry using columns (not flexbox grid)
+    column-count: 3 (desktop), 2 (tablet), 1 (mobile)
+    column-gap: 16px
+    Images: no border-radius, no shadows
+    Image hover: simple opacity: 0.85 + cursor: zoom-in
+    Below each image: Space Mono caption, 0.7rem, color: var(--ink-muted)
+
+  Upload section:
+    Separate block, background: var(--bg-dark)
+    Border-top: 2px solid var(--ink)
+    Simple, minimal upload form — no card wrapper, no rounded box
+    Password input styled like a receipt/form field (border-bottom only, no full border)
+
+================================================================================
+SECTION 6: CONTACT & JOIN PAGES
+================================================================================
+
+--- BOTH PAGES: Minimal editorial wrapper for Google Form ---
+
+  These pages can stay functionally the same (Google Form embed) but:
+
+  Contact page header:
+    DM Serif h1: "Get In Touch"
+    Space Grotesk body (honest, not generic):
+      "Have a question, want to partner, or just want to say hello?
+       Drop us a message and we'll get back to you."
+    NOT: "We'd love to hear from you! Fill out the form below..."
+
+  Join page header:
+    DM Serif h1: "Join the Team"
+    Short honest paragraph: who you're looking for, what they'll do
+
+  Both pages: remove any decorative elements, just heading + subtext + form
+  Background: var(--bg), no distracting patterns
+
+================================================================================
+SECTION 7: FOOTER (all pages — redesign)
+================================================================================
+
+--- KILL: Whatever footer currently exists ---
+
+--- NEW FOOTER ---
+  Background: var(--ink)
+  Color: var(--white)
+  Padding: 60px 0 40px
+
+  Three column layout:
+    Col 1: Wordmark (DM Serif Display, 1.5rem, white)
+           Tagline in Space Grotesk: "Student-run · mission-driven · handmade"
+           Space Mono small: "© 2024 Homemade Delights · All rights reserved"
+
+    Col 2: Nav links in Space Grotesk, plain white, no decoration
+           Section title: Space Mono, 0.7rem, uppercase, color: var(--red)
+           "PAGES"
+
+    Col 3: Social links (plain text, no icons)
+           Section title: Space Mono, 0.7rem, uppercase, color: var(--red)
+           "FIND US"
+           Instagram / YouTube / TikTok — Space Grotesk, white links
+
+  Bottom bar: border-top 1px solid rgba(255,255,255,0.15)
+  Centered Space Mono, 0.75rem, muted white:
+  "Homemade Delights supports mental health awareness."
+
+================================================================================
+SECTION 8: COPY REWRITES (content changes)
+================================================================================
+
+These should be updated across pages. The goal: SPECIFIC and HUMAN.
+Kill all generic marketing language.
+
+KILL → REPLACE:
+
+"Saving lives one pastry at a time. 🍰" (emoji removed, tagline reworked)
+→ Use the three-line hero instead (see Hero section above)
+
+"Spreading mental health awareness and supporting our community every day is our only goal"
+→ "We sell handmade treats. Every dollar goes to mental health support."
+
+"Your contribution makes a real difference"
+→ Remove entirely. The tier details speak for themselves.
+
+"Stay tuned for more updates!"
+→ Remove entirely. Replace with a simple email signup if desired.
+
+"We'd love to hear from you!"
+→ "Get in touch." (Period. Trust the user.)
+
+"Follow Our Journey"
+→ "Find Us Online" (honest, not dramatic)
+
+"Our Sweet Mission"
+→ Just use the mission content directly, no cheesy header
+
+Any section titled "How We Make an Impact"
+→ "What We Do" or "The Impact" — simpler, less corporate
+
+================================================================================
+SECTION 9: ANIMATIONS & INTERACTIONS (script.js / CSS)
+================================================================================
+
+REMOVE:
+- Logo rotation on hover (gimmicky)
+- 3D flip cards (remove entirely with card restructure)
+- Slow 0.3s+ cubic-bezier on everything
+
+KEEP:
+- Fade-in on scroll (IntersectionObserver) — but only for sections, not individual cards
+- Smooth page navigation
+- Lightbox modal for gallery
+
+ADD:
+- Image grayscale → color on hover (team photos):
+  filter: grayscale(30%) → grayscale(0%) on hover, transition: 0.2s
+- Button color snap (not 0.3s — use 0.1s for snappy feel)
+- Hard shadow lift on cards:
+  hover: transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--ink);
+  transition: 0.15s ease
+
+TIMING PHILOSOPHY:
+  Prefer 0.1s-0.15s transitions (snappy) over 0.3s-0.5s (sluggish)
+  Motion should feel decisive, not floaty
+
+================================================================================
+SECTION 10: IMPLEMENTATION PRIORITY ORDER
+================================================================================
+
+1. style.css — global colors, typography, button styles, nav styles
+   This alone will transform every page immediately.
+
+2. index.html — hero section restructure (biggest visual impact)
+
+3. menu.html — dark background menu board layout
+
+4. about.html — team section rebuild (remove flip cards)
+
+5. gallery.html — masonry grid
+
+6. contact.html + join.html — minimal header rewrites
+
+7. Copy updates — scan and replace generic phrases across all .html files
+
+8. Footer — rebuild across all pages
+
+================================================================================
+WHAT NOT TO CHANGE:
+================================================================================
+
+- The actual mission and organization content (it's genuine and good)
+- The Korean translation system (keep data-translate attributes working)
+- The gallery upload functionality (it works)
+- The PayPal/Venmo donation links
+- Partner organization names and links
+- Real team photos (they're authentic — keep using them)
+- The Cloudflare deployment setup
+
+================================================================================
+FINAL NOTE TO CURSOR:
+================================================================================
+
+This redesign is about stripping away the "looks like a template" feeling.
+Every change moves toward: more editorial, more specific, more human.
+Less rounded, less gradient, less glow.
+More ink, more structure, more typographic confidence.
+
+The organization is real. The design should be too.
+
+Apply changes file by file. Start with style.css.
+================================================================================

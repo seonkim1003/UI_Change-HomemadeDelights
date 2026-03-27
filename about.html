@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us — Homemade Delights</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="assets/logo.png" type="image/png">
+    <script src="translations.js"></script>
+</head>
+
+<body>
+    <nav>
+        <a href="index.html" class="nav-logo">
+            <img src="assets/logo.png" alt="" width="36" height="36">
+            <span data-translate="Homemade Delights">Homemade Delights</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="index.html" data-translate="Home">Home</a></li>
+            <li><a href="about.html" class="active" data-translate="About Us">About Us</a></li>
+            <li><a href="menu.html" data-translate="Menu & Donate">Menu & Donate</a></li>
+            <li><a href="gallery.html" data-translate="Gallery">Gallery</a></li>
+            <li><a href="contact.html" data-translate="Contact">Contact</a></li>
+            <li><a href="join.html" data-translate="Join Us">Join Us</a></li>
+        </ul>
+        <div class="nav-extras">
+            <div class="language-switcher">
+                <div class="lang-dropdown">
+                    <button type="button" class="lang-btn" aria-label="Select Language">
+                        <span class="current-lang">🇺🇸 EN</span>
+                        <svg class="arrow-icon" width="10" height="6" viewBox="0 0 10 6" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                    </button>
+                    <ul class="lang-menu">
+                        <li data-value="en" class="selected">🇺🇸 English</li>
+                        <li data-value="ko">🇰🇷 한국어</li>
+                    </ul>
+                </div>
+                <select id="language-select" style="display: none;">
+                    <option value="en">English</option>
+                    <option value="ko">Korean</option>
+                </select>
+            </div>
+            <button type="button" class="nav-toggle" aria-label="toggle navigation">
+                <span class="hamburger"></span>
+            </button>
+        </div>
+    </nav>
+
+    <main>
+        <section class="about-hero">
+            <div class="container">
+                <h2 data-translate="OUR MISSION">OUR MISSION</h2>
+                <p data-translate="To make Mental Health support as accessible as possible and spread awareness around the globe.">
+                    To make Mental Health support as accessible as possible and spread awareness around the globe.</p>
+            </div>
+        </section>
+
+        <section class="founder-editorial">
+            <div class="founder-editorial-inner">
+                <div class="founder-editorial-photo">
+                    <img src="assets/team/tevyn.jpeg" alt="Tevyn Yong">
+                </div>
+                <div class="founder-editorial-copy">
+                    <span class="label-mono" data-translate="FOUNDER">FOUNDER</span>
+                    <h2 data-translate="Tevyn Yong">Tevyn Yong</h2>
+                    <p class="team-member-role" data-translate="Founder, Product Management">Founder, Product Management</p>
+                    <p
+                        data-translate="Homemade Delights was started because when I was in middle school, I had many personal friends who struggled with mental health problems. While they were suffering, they were not able to get the help that they needed. So, Homemade Delights was created to reach out and offer support to people who are in need of it.">
+                        Homemade Delights was started because when I was in middle school, I had many personal friends
+                        who struggled with mental health problems. While they were suffering, they were not able to get
+                        the help that they needed. So, Homemade Delights was created to reach out and offer support to
+                        people who are in need of it.</p>
+                    <p class="founder-pull-quote"
+                        data-translate="We want to build a community where asking for help is as normal as sharing a cookie.">
+                        We want to build a community where asking for help is as normal as sharing a cookie.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="page-section">
+            <div class="container">
+                <span class="label-mono team-section-label" data-translate="THE PEOPLE BEHIND THE PASTRIES">THE PEOPLE BEHIND THE PASTRIES</span>
+                <h2 data-translate="Meet The Team">Meet The Team</h2>
+                <div class="team-grid">
+                    <article class="team-member">
+                        <div class="team-member-photo">
+                            <img src="assets/team/brandon.jpeg" alt="Brandon Baek">
+                        </div>
+                        <div class="team-member-body">
+                            <h3 data-translate="Brandon Baek">Brandon Baek</h3>
+                            <p class="team-member-role" data-translate="Co-Founder, Marketing & Outreach">Co-Founder, Marketing & Outreach</p>
+                            <p class="team-member-bio" data-translate="Brandon leads outreach and tells our story online and in the community.">
+                                Brandon leads outreach and tells our story online and in the community.</p>
+                            <p class="team-member-quote"
+                                data-translate="I joined HD because mental health has always seemed like a vital portion of everyone's lives that many neglect. Seeing friends, family members, and even me go through the world of mental health has really inspired me to help others.">
+                                I joined HD because mental health has always seemed like a vital portion of
+                                everyone's lives that many neglect. Seeing friends, family members, and even me go
+                                through the world of mental health has really inspired me to help others.</p>
+                        </div>
+                    </article>
+                    <article class="team-member">
+                        <div class="team-member-photo">
+                            <img src="assets/team/seonho.jpeg" alt="Seonho Kim">
+                        </div>
+                        <div class="team-member-body">
+                            <h3 data-translate="Seonho Kim">Seonho Kim</h3>
+                            <p class="team-member-role" data-translate="Co-Founder, Finance & Sales">Co-Founder, Finance & Sales</p>
+                            <p class="team-member-bio" data-translate="Seonho handles sales, pricing, and making sure donations reach our partners.">
+                                Seonho handles sales, pricing, and making sure donations reach our partners.</p>
+                            <p class="team-member-quote"
+                                data-translate="By joining HD, I wanted to learn more about causes, effects, and ways to build better mental health as I go about my life, while also moving for awareness and change in this field.">
+                                By joining HD, I wanted to learn more about causes, effects, and ways to build
+                                better mental health as I go about my life, while also moving for awareness and
+                                change in this field.</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="page-section fade-in">
+            <div class="container">
+                <span class="label-mono" data-translate="OUR JOURNEY">OUR JOURNEY</span>
+                <h2 data-translate="Our Journey in Photos">Our Journey in Photos</h2>
+                <p class="section-intro" data-translate="Click any photo to see it larger.">Click any photo to see it larger.</p>
+
+                <div class="carousel-container">
+                    <div class="carousel-viewport">
+                        <div class="carousel-track">
+                            <div class="carousel-slide">
+                                <img src="assets/pictures/packingboxes.jpg" alt="Selling baked goods"
+                                    data-large-src="assets/pictures/packingboxes.jpg"
+                                    data-caption="Baking for a cause.">
+                                <figcaption data-translate="Selling baked goods">Selling baked goods</figcaption>
+                            </div>
+                            <div class="carousel-slide">
+                                <img src="assets/pictures/saturdaywork.jpeg" alt="Regular meeting"
+                                    data-large-src="assets/pictures/saturdaywork.jpeg"
+                                    data-caption="Working hard at a regular Saturday work meeting.">
+                                <figcaption data-translate="Regular meeting">Regular meeting</figcaption>
+                            </div>
+                            <div class="carousel-slide">
+                                <img src="assets/pictures/surveyaward.jpg" alt="Survey award"
+                                    data-large-src="assets/pictures/surveyaward.jpg"
+                                    data-caption="Won an award for a survey competition hosted by Next Generation Advocates.">
+                                <figcaption data-translate="Survey competition award">Survey competition award
+                                </figcaption>
+                            </div>
+                            <div class="carousel-slide">
+                                <img src="assets/pictures/makingboxes.jpeg" alt="Making boxes"
+                                    data-large-src="assets/pictures/makingboxes.jpeg"
+                                    data-caption="Making boxes to pack our product.">
+                                <figcaption data-translate="Making boxes">Making boxes</figcaption>
+                            </div>
+                        </div>
+                    </div>
+                    <button type="button" class="carousel-button prev" aria-label="Previous image">&larr;</button>
+                    <button type="button" class="carousel-button next" aria-label="Next image">&rarr;</button>
+                    <div class="carousel-dots" role="tablist" aria-label="Carousel slides"></div>
+                </div>
+            </div>
+        </section>
+
+        <div class="lightbox-modal" id="lightbox">
+            <div class="lightbox-content">
+                <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close">&times;</button>
+                <img src="" alt="" class="lightbox-image" id="lightbox-image">
+                <div class="lightbox-caption" id="lightbox-caption"></div>
+                <button type="button" class="lightbox-prev" id="lightbox-prev" aria-label="Previous">&larr;</button>
+                <button type="button" class="lightbox-next" id="lightbox-next" aria-label="Next">&rarr;</button>
+            </div>
+        </div>
+
+        <section class="impact-dark">
+            <div class="container">
+                <h2 data-translate="The Impact">The Impact</h2>
+                <div class="impact-numbered">
+                    <div class="impact-item">
+                        <span class="impact-num">1</span>
+                        <div>
+                            <h4 data-translate="Awareness">Awareness</h4>
+                            <p data-translate="We share mental health resources and stories so support feels closer.">We share mental health resources and stories so support feels closer.</p>
+                        </div>
+                    </div>
+                    <div class="impact-item">
+                        <span class="impact-num">2</span>
+                        <div>
+                            <h4 data-translate="Education">Education</h4>
+                            <p data-translate="Educational posts and events help our community learn what help is available.">Educational posts and events help our community learn what help is available.</p>
+                        </div>
+                    </div>
+                    <div class="impact-item">
+                        <span class="impact-num">3</span>
+                        <div>
+                            <h4 data-translate="Funding">Funding</h4>
+                            <p data-translate="Every bake sale and donation sends money to organizations that provide care.">Every bake sale and donation sends money to organizations that provide care.</p>
+                        </div>
+                    </div>
+                </div>
+                <p class="partner-row" data-translate="Rise Above the Disorder / 988 Hotline / Mental Health of America / Our Third Place / Sunrise Counseling Community Center / Miracle Mile">
+                    Rise Above the Disorder / 988 Hotline / Mental Health of America / Our Third Place / Sunrise Counseling Community Center / Miracle Mile</p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div>
+                <p class="footer-wordmark" data-translate="Homemade Delights">Homemade Delights</p>
+                <p class="footer-tagline" data-translate="Student-run · mission-driven · handmade">Student-run · mission-driven · handmade</p>
+                <p class="footer-copy-small" data-translate="© 2026 Homemade Delights · All rights reserved">© 2026 Homemade Delights · All rights reserved</p>
+            </div>
+            <div>
+                <p class="footer-col-title" data-translate="PAGES">PAGES</p>
+                <ul class="footer-nav">
+                    <li><a href="index.html" data-translate="Home">Home</a></li>
+                    <li><a href="about.html" data-translate="About Us">About Us</a></li>
+                    <li><a href="menu.html" data-translate="Menu & Donate">Menu & Donate</a></li>
+                    <li><a href="gallery.html" data-translate="Gallery">Gallery</a></li>
+                    <li><a href="contact.html" data-translate="Contact">Contact</a></li>
+                    <li><a href="join.html" data-translate="Join Us">Join Us</a></li>
+                </ul>
+            </div>
+            <div>
+                <p class="footer-col-title" data-translate="FIND US">FIND US</p>
+                <div class="footer-social">
+                    <a href="https://www.instagram.com/homemadedelights77/" target="_blank" rel="noopener noreferrer"
+                        data-translate="Instagram">Instagram</a>
+                    <a href="https://youtube.com/@homemadedelightsofficial?si=bMP9PlKLEv3c594k" target="_blank"
+                        rel="noopener noreferrer" data-translate="YouTube">YouTube</a>
+                    <a href="https://www.tiktok.com/@homemadedelights77?lang=en" target="_blank" rel="noopener noreferrer"
+                        data-translate="TikTok">TikTok</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span data-translate="Homemade Delights supports mental health awareness.">Homemade Delights supports mental health awareness.</span>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery — Homemade Delights</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="assets/logo.png" type="image/png">
+    <script src="translations.js"></script>
+</head>
+
+<body>
+    <nav>
+        <a href="index.html" class="nav-logo">
+            <img src="assets/logo.png" alt="" width="36" height="36">
+            <span data-translate="Homemade Delights">Homemade Delights</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="index.html" data-translate="Home">Home</a></li>
+            <li><a href="about.html" data-translate="About Us">About Us</a></li>
+            <li><a href="menu.html" data-translate="Menu & Donate">Menu & Donate</a></li>
+            <li><a href="gallery.html" class="active" data-translate="Gallery">Gallery</a></li>
+            <li><a href="contact.html" data-translate="Contact">Contact</a></li>
+            <li><a href="join.html" data-translate="Join Us">Join Us</a></li>
+        </ul>
+        <div class="nav-extras">
+            <div class="language-switcher">
+                <div class="lang-dropdown">
+                    <button type="button" class="lang-btn" aria-label="Select Language">
+                        <span class="current-lang">🇺🇸 EN</span>
+                        <svg class="arrow-icon" width="10" height="6" viewBox="0 0 10 6" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                    </button>
+                    <ul class="lang-menu">
+                        <li data-value="en" class="selected">🇺🇸 English</li>
+                        <li data-value="ko">🇰🇷 한국어</li>
+                    </ul>
+                </div>
+                <select id="language-select" style="display: none;">
+                    <option value="en">English</option>
+                    <option value="ko">Korean</option>
+                </select>
+            </div>
+            <button type="button" class="nav-toggle" aria-label="toggle navigation">
+                <span class="hamburger"></span>
+            </button>
+        </div>
+    </nav>
+
+    <div class="password-modal" id="password-modal" style="display: none;">
+        <div class="password-modal-content">
+            <h2 data-translate="Upload Access">Upload Access</h2>
+            <p data-translate="Please enter the password to upload images">Please enter the password to upload images</p>
+            <input type="password" id="password-input" class="password-input" placeholder="Enter password" autocomplete="off">
+            <p class="password-error" id="password-error" style="display: none;"></p>
+            <button type="button" class="btn btn-primary" id="password-submit-btn" data-translate="Submit">Submit</button>
+            <button type="button" class="btn btn-secondary password-cancel-btn" id="password-cancel-btn" data-translate="Cancel">Cancel</button>
+        </div>
+    </div>
+
+    <main id="gallery-main-content">
+        <section class="page-section">
+            <div class="container gallery-page-header">
+                <span class="label-mono" data-translate="COMMUNITY GALLERY">COMMUNITY GALLERY</span>
+                <h1 data-translate="Made With People Like You">Made With People Like You</h1>
+                <p class="section-intro"
+                    data-translate="These photos are the proof of our bake sales, meetings, and community — real moments from real people.">
+                    These photos are the proof of our bake sales, meetings, and community — real moments from real people.</p>
+            </div>
+        </section>
+
+        <section class="upload-band upload-band-upload">
+            <div class="container">
+                <div class="upload-section fade-in" id="upload-section" style="display: none;">
+                    <div class="upload-section-header">
+                        <h3 data-translate="Upload Images">Upload Images</h3>
+                        <button type="button" class="btn btn-secondary btn-sm" id="lock-upload-btn" data-translate="Lock Upload">Lock Upload</button>
+                    </div>
+                    <div class="upload-container">
+                        <div class="upload-area" id="upload-area">
+                            <input type="file" id="file-input" multiple accept="image/*" style="display: none;">
+                            <div class="upload-content">
+                                <svg class="upload-icon" width="64" height="64" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <polyline points="17 8 12 3 7 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <line x1="12" y1="3" x2="12" y2="15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                                <h3 data-translate="Upload Images">Upload Images</h3>
+                                <p data-translate="Drag and drop images here or click to browse">Drag and drop images here or click to browse</p>
+                                <p class="upload-hint" data-translate="You can select multiple images at once">You can select multiple images at once</p>
+                            </div>
+                        </div>
+                        <div class="preview-container" id="preview-container" style="display: none;">
+                            <div class="preview-header">
+                                <h4 data-translate="Selected Images">Selected Images</h4>
+                                <button type="button" class="btn-clear" id="clear-preview" data-translate="Clear All">Clear All</button>
+                            </div>
+                            <div class="preview-grid" id="preview-grid"></div>
+                            <div class="group-selection">
+                                <h4 data-translate="Add to Group">Add to Group</h4>
+                                <div class="group-options">
+                                    <label>
+                                        <input type="radio" name="group-option" value="new" id="new-group-radio" checked>
+                                        <span data-translate="Create New Group">Create New Group</span>
+                                    </label>
+                                    <label>
+                                        <input type="radio" name="group-option" value="existing" id="existing-group-radio">
+                                        <span data-translate="Add to Existing Group">Add to Existing Group</span>
+                                    </label>
+                                </div>
+                                <div class="group-input-container">
+                                    <input type="text" id="group-title-input" class="group-input" placeholder="">
+                                    <select id="existing-group-select" class="group-select" style="display: none;">
+                                        <option value=""></option>
+                                    </select>
+                                </div>
+                            </div>
+                            <button type="button" class="btn btn-primary" id="upload-btn" data-translate="Upload Images">Upload Images</button>
+                        </div>
+                        <div class="upload-progress" id="upload-progress" style="display: none;">
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="progress-fill"></div>
+                            </div>
+                            <p class="progress-text" id="progress-text" data-translate="Uploading...">Uploading...</p>
+                        </div>
+                        <div class="upload-success" id="upload-success" style="display: none;">
+                            <p class="success-message" id="success-message">✓ Upload successful! Refreshing gallery...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="unlock-upload-section fade-in unlock-upload-block" id="unlock-upload-section">
+                    <svg class="upload-icon unlock-upload-icon" width="64" height="64" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <polyline points="17 8 12 3 7 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <line x1="12" y1="3" x2="12" y2="15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <h3 data-translate="Want to upload images?">Want to upload images?</h3>
+                    <p class="unlock-upload-desc" data-translate="Unlock the upload section with a password">Unlock the upload section with a password</p>
+                    <button type="button" class="btn btn-primary" id="unlock-upload-btn" data-translate="Unlock Upload">Unlock Upload</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="page-section gallery-section-wrap">
+            <div class="container">
+                <div class="gallery-section fade-in">
+                    <div class="gallery-toolbar">
+                        <h3 data-translate="Community Gallery">Community Gallery</h3>
+                        <button type="button" class="btn btn-secondary btn-sm" id="refresh-gallery-btn" data-translate="Refresh">Refresh</button>
+                    </div>
+                    <div class="gallery-grid" id="gallery-grid">
+                        <div class="loading-spinner" id="loading-spinner">
+                            <div class="spinner"></div>
+                            <p data-translate="Loading images...">Loading images...</p>
+                        </div>
+                    </div>
+                    <div class="empty-gallery" id="empty-gallery" style="display: none;">
+                        <p data-translate="No images uploaded yet. Be the first to share!">No images uploaded yet. Be the first to share!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div class="slideshow-modal" id="slideshow-modal">
+        <button type="button" class="slideshow-close" id="slideshow-close" aria-label="Close slideshow">×</button>
+        <button type="button" class="slideshow-nav slideshow-prev" id="slideshow-prev" aria-label="Previous image">‹</button>
+        <button type="button" class="slideshow-nav slideshow-next" id="slideshow-next" aria-label="Next image">›</button>
+        <div class="slideshow-content">
+            <img id="slideshow-image" src="" alt="Gallery image">
+            <div class="slideshow-info">
+                <p class="slideshow-counter" id="slideshow-counter"></p>
+                <button type="button" class="delete-image-btn" id="delete-image-btn" title="Delete this image">🗑️ Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div>
+                <p class="footer-wordmark" data-translate="Homemade Delights">Homemade Delights</p>
+                <p class="footer-tagline" data-translate="Student-run · mission-driven · handmade">Student-run · mission-driven · handmade</p>
+                <p class="footer-copy-small" data-translate="© 2026 Homemade Delights · All rights reserved">© 2026 Homemade Delights · All rights reserved</p>
+            </div>
+            <div>
+                <p class="footer-col-title" data-translate="PAGES">PAGES</p>
+                <ul class="footer-nav">
+                    <li><a href="index.html" data-translate="Home">Home</a></li>
+                    <li><a href="about.html" data-translate="About Us">About Us</a></li>
+                    <li><a href="menu.html" data-translate="Menu & Donate">Menu & Donate</a></li>
+                    <li><a href="gallery.html" data-translate="Gallery">Gallery</a></li>
+                    <li><a href="contact.html" data-translate="Contact">Contact</a></li>
+                    <li><a href="join.html" data-translate="Join Us">Join Us</a></li>
+                </ul>
+            </div>
+            <div>
+                <p class="footer-col-title" data-translate="FIND US">FIND US</p>
+                <div class="footer-social">
+                    <a href="https://www.instagram.com/homemadedelights77/" target="_blank" rel="noopener noreferrer"
+                        data-translate="Instagram">Instagram</a>
+                    <a href="https://youtube.com/@homemadedelightsofficial?si=bMP9PlKLEv3c594k" target="_blank"
+                        rel="noopener noreferrer" data-translate="YouTube">YouTube</a>
+                    <a href="https://www.tiktok.com/@homemadedelights77?lang=en" target="_blank" rel="noopener noreferrer"
+                        data-translate="TikTok">TikTok</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span data-translate="Homemade Delights supports mental health awareness.">Homemade Delights supports mental health awareness.</span>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="gallery.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Homemade Delights — Student-run nonprofit bakery for mental health</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="assets/logo.png" type="image/png">
+    <script src="translations.js"></script>
+</head>
+
+<body>
+
+    <!-- Optional thin announcement -->
+    <div class="banner" id="promo-banner">
+        <p>
+            <span data-translate="Mental health survey — help us learn more:">Mental health survey — help us learn more:</span>
+            <a href="https://forms.gle/rzfL8eMp1WuFXgvC7" target="_blank" rel="noopener noreferrer" data-translate="Take Survey">Take Survey</a>
+        </p>
+        <button class="close-btn" id="close-banner" type="button" aria-label="Close">×</button>
+    </div>
+
+    <nav>
+        <a href="index.html" class="nav-logo">
+            <img src="assets/logo.png" alt="" width="36" height="36">
+            <span data-translate="Homemade Delights">Homemade Delights</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="index.html" class="active" data-translate="Home">Home</a></li>
+            <li><a href="about.html" data-translate="About Us">About Us</a></li>
+            <li><a href="menu.html" data-translate="Menu & Donate">Menu & Donate</a></li>
+            <li><a href="gallery.html" data-translate="Gallery">Gallery</a></li>
+            <li><a href="contact.html" data-translate="Contact">Contact</a></li>
+            <li><a href="join.html" data-translate="Join Us">Join Us</a></li>
+        </ul>
+        <div class="nav-extras">
+            <div class="language-switcher">
+                <div class="lang-dropdown">
+                    <button type="button" class="lang-btn" aria-label="Select Language">
+                        <span class="current-lang">🇺🇸 EN</span>
+                        <svg class="arrow-icon" width="10" height="6" viewBox="0 0 10 6" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                    </button>
+                    <ul class="lang-menu">
+                        <li data-value="en" class="selected">🇺🇸 English</li>
+                        <li data-value="ko">🇰🇷 한국어</li>
+                    </ul>
+                </div>
+                <select id="language-select" style="display: none;">
+                    <option value="en">English</option>
+                    <option value="ko">Korean</option>
+                </select>
+            </div>
+            <button type="button" class="nav-toggle" aria-label="toggle navigation">
+                <span class="hamburger"></span>
+            </button>
+        </div>
+    </nav>
+
+    <header class="hero-zine">
+        <div class="container">
+            <div class="hero-top-bar">
+                <span data-translate="EST. 2024 · MENTAL HEALTH AWARENESS">EST. 2024 · MENTAL HEALTH AWARENESS</span>
+                <span data-translate="HANDMADE IN GLENDALE, CALIFORNIA">HANDMADE IN GLENDALE, CALIFORNIA</span>
+            </div>
+            <div class="hero-grid">
+                <div class="hero-copy">
+                    <span class="label-mono" data-translate="Homemade treats · Real impact">Homemade treats · Real impact</span>
+                    <h1 class="hero-headline">
+                        <span data-translate="We bake.">We bake.</span><br>
+                        <span class="hero-line-italic" data-translate="You donate.">You donate.</span><br>
+                        <span data-translate="Someone gets help.">Someone gets help.</span>
+                    </h1>
+                    <p class="hero-sub"
+                        data-translate="Homemade Delights is a student-run nonprofit selling handmade treats to fund mental health resources.">
+                        Homemade Delights is a student-run nonprofit selling handmade treats to fund mental health resources.</p>
+                    <div class="hero-buttons">
+                        <a href="menu.html" class="btn btn-primary" data-translate="Donate Now">Donate Now</a>
+                        <a href="about.html" class="btn btn-secondary" data-translate="Our Story">Our Story</a>
+                    </div>
+                    <p class="hero-stat-row"
+                        data-translate="100% donated · student-run · Glendale, California">
+                        100% donated · student-run · Glendale, California</p>
+                </div>
+                <div class="polaroid-stack" aria-hidden="true">
+                    <figure class="polaroid polaroid-1">
+                        <img src="assets/team/everyone.jpeg" alt="">
+                        <figcaption data-translate="The team">The team</figcaption>
+                    </figure>
+                    <figure class="polaroid polaroid-2">
+                        <img src="assets/pictures/packingboxes.jpg" alt="">
+                        <figcaption data-translate="Selling baked goods">Selling baked goods</figcaption>
+                    </figure>
+                    <figure class="polaroid polaroid-3">
+                        <img src="assets/pictures/makingboxes.jpeg" alt="">
+                        <figcaption data-translate="Making boxes">Making boxes</figcaption>
+                    </figure>
+                </div>
+            </div>
+            <div class="polaroid-strip" aria-hidden="true">
+                <figure class="polaroid polaroid-1">
+                    <img src="assets/team/everyone.jpeg" alt="">
+                    <figcaption data-translate="The team">The team</figcaption>
+                </figure>
+                <figure class="polaroid polaroid-2">
+                    <img src="assets/pictures/packingboxes.jpg" alt="">
+                    <figcaption data-translate="Selling baked goods">Selling baked goods</figcaption>
+                </figure>
+                <figure class="polaroid polaroid-3">
+                    <img src="assets/pictures/makingboxes.jpeg" alt="">
+                    <figcaption data-translate="Making boxes">Making boxes</figcaption>
+                </figure>
+            </div>
+        </div>
+    </header>
+
+    <section class="page-section section-ink fade-in">
+        <div class="container">
+            <blockquote class="mission-quote"
+                data-translate="We want to build a community where asking for help is as normal as sharing a cookie.">
+                We want to build a community where asking for help is as normal as sharing a cookie.</blockquote>
+            <hr class="mission-rule">
+            <p class="mission-body"
+                data-translate="Homemade Delights was founded on the belief that small acts — a treat, a conversation, a donation — can change lives.">
+                Homemade Delights was founded on the belief that small acts — a treat, a conversation, a donation — can change lives.</p>
+            <div class="stat-grid">
+                <div>
+                    <span class="stat-num" data-translate="100%">100%</span>
+                    <span class="stat-label" data-translate="Donated">Donated</span>
+                </div>
+                <div>
+                    <span class="stat-num" data-translate="6">6</span>
+                    <span class="stat-label" data-translate="Partner Orgs">Partner Orgs</span>
+                </div>
+                <div>
+                    <span class="stat-num" data-translate="#988">#988</span>
+                    <span class="stat-label" data-translate="Hotline We Support">Hotline We Support</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="page-section alt-bg fade-in">
+        <div class="container">
+            <span class="label-mono" data-translate="FOLLOW OUR WORK">FOLLOW OUR WORK</span>
+            <h2 data-translate="See What We're Making">See What We're Making</h2>
+            <p class="section-intro"
+                data-translate="Events, new treats, and advocacy — find us on the platforms you use.">
+                Events, new treats, and advocacy — find us on the platforms you use.</p>
+            <div class="social-editorial">
+                <a href="https://www.instagram.com/homemadedelights77/" target="_blank" rel="noopener noreferrer"
+                    class="social-editorial-card">
+                    <h3 data-translate="Instagram">Instagram</h3>
+                    <p data-translate="Daily updates, behind-the-scenes, and community stories.">Daily updates,
+                        behind-the-scenes, and community stories.</p>
+                    <span class="social-link-plain" data-translate="→ Instagram">→ Instagram</span>
+                </a>
+                <a href="https://youtube.com/@homemadedelightsofficial?si=bMP9PlKLEv3c594k" target="_blank"
+                    rel="noopener noreferrer" class="social-editorial-card">
+                    <h3 data-translate="YouTube">YouTube</h3>
+                    <p data-translate="Watch our vlogs, event recaps, and interviews with the team.">Watch our vlogs,
+                        event recaps, and interviews with the team.</p>
+                    <span class="social-link-plain" data-translate="→ YouTube">→ YouTube</span>
+                </a>
+                <a href="https://www.tiktok.com/@homemadedelights77?lang=en" target="_blank" rel="noopener noreferrer"
+                    class="social-editorial-card">
+                    <h3 data-translate="TikTok">TikTok</h3>
+                    <p data-translate="Join us for fun videos, baking clips, and awareness challenges.">Join us for fun
+                        videos, baking clips, and awareness challenges.</p>
+                    <span class="social-link-plain" data-translate="→ TikTok">→ TikTok</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div>
+                <p class="footer-wordmark" data-translate="Homemade Delights">Homemade Delights</p>
+                <p class="footer-tagline" data-translate="Student-run · mission-driven · handmade">Student-run · mission-driven · handmade</p>
+                <p class="footer-copy-small" data-translate="© 2026 Homemade Delights · All rights reserved">© 2026 Homemade Delights · All rights reserved</p>
+            </div>
+            <div>
+                <p class="footer-col-title" data-translate="PAGES">PAGES</p>
+                <ul class="footer-nav">
+                    <li><a href="index.html" data-translate="Home">Home</a></li>
+                    <li><a href="about.html" data-translate="About Us">About Us</a></li>
+                    <li><a href="menu.html" data-translate="Menu & Donate">Menu & Donate</a></li>
+                    <li><a href="gallery.html" data-translate="Gallery">Gallery</a></li>
+                    <li><a href="contact.html" data-translate="Contact">Contact</a></li>
+                    <li><a href="join.html" data-translate="Join Us">Join Us</a></li>
+                </ul>
+            </div>
+            <div>
+                <p class="footer-col-title" data-translate="FIND US">FIND US</p>
+                <div class="footer-social">
+                    <a href="https://www.instagram.com/homemadedelights77/" target="_blank" rel="noopener noreferrer"
+                        data-translate="Instagram">Instagram</a>
+                    <a href="https://youtube.com/@homemadedelightsofficial?si=bMP9PlKLEv3c594k" target="_blank"
+                        rel="noopener noreferrer" data-translate="YouTube">YouTube</a>
+                    <a href="https://www.tiktok.com/@homemadedelights77?lang=en" target="_blank" rel="noopener noreferrer"
+                        data-translate="TikTok">TikTok</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span data-translate="Homemade Delights supports mental health awareness.">Homemade Delights supports mental health awareness.</span>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
